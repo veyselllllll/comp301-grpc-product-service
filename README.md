@@ -2,6 +2,7 @@
 
 - **Student:** Veysel Taşdemir – 20232905003
 - **Course / Assignment:** COMP301 Software Architectures – Building a gRPC-Based Product Service
+- **Repository:** https://github.com/veyselllllll/comp301-grpc-product-service
 
 ## Prerequisites
 - JDK 21
