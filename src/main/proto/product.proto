@@ -1,0 +1,44 @@
+// product.proto - ProductService icin Protobuf sozlesmesi (contract)
+syntax = "proto3";
+
+package product;
+
+option java_package = "com.example.product";
+option java_multiple_files = true;
+option java_outer_classname = "ProductProto";
+
+// Tek bir urun
+message Product {
+  int32  product_id  = 1;
+  string name        = 2;
+  string description = 3;
+  double price       = 4;
+  bool   available   = 5;
+  string category    = 6;
+  float  rating      = 7;  // Task 5.2: sonradan eklenen alan (schema evolution)
+}
+
+// Tek urun sorgusu
+message ProductRequest {
+  int32 product_id = 1;
+}
+
+// Bos istek (urun listesi icin)
+message ProductListRequest {
+}
+
+// Urun listesi cevabi
+message ProductListResponse {
+  repeated Product products = 1;
+}
+
+service ProductService {
+  // Unary: 1 istek -> 1 cevap
+  rpc GetProduct (ProductRequest) returns (Product);
+
+  // Unary: bos istek -> tum musait urunler tek bir listede
+  rpc GetAvailableProducts (ProductListRequest) returns (ProductListResponse);
+
+  // Server streaming: bos istek -> urunler tek tek akar
+  rpc StreamProducts (ProductListRequest) returns (stream Product);
+}
